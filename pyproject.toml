@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "imbutus"
+version = "0.1.0"
+description = "Client for the imbutus API: uncensored LLMs and agentic security runs on one balance"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["imbutus", "llm", "uncensored", "security", "api"]
+
+[project.scripts]
+imbutus = "imbutus.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["imbutus*"]

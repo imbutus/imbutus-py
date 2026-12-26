@@ -1,1 +1,20 @@
-# imbutus-py
+# imbutus (pip)
+
+Client for the imbutus API. The default base URL is `https://imbutus.com`; no extra config is needed.
+
+```bash
+pip install imbutus
+imbutus login <your-api-key>   # saves ~/.config/imbutus/config.json (mode 600)
+imbutus models
+imbutus chat "hello" --model gpt-4o
+```
+
+```python
+from imbutus import Imbutus
+
+client = Imbutus()               # IMBUTUS_API_KEY or saved key
+models = client.models()         # GET /v1/models
+out = client.chat("hello")       # POST /v1/chat/completions
+```
+
+Environment: `IMBUTUS_API_KEY`, `IMBUTUS_API_BASE` (default `https://imbutus.com`).
