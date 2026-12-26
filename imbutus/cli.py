@@ -4,7 +4,7 @@ from . import Imbutus, save_key, config_path
 USAGE = """imbutus — client for imbutus.com (default base URL)
 
   imbutus login <api-key>            save the key to %s (mode 600)
-  imbutus models                     list model ids
+  imbutus models [--all]             list model ids (imbutus catalog; --all adds claude-*/gpt-* aliases)
   imbutus chat "<text>" [--model M]  chat with a model""" % config_path()
 
 
@@ -22,11 +22,14 @@ def main(argv=None):
         return 0
     client = Imbutus()
     if cmd == "models":
-        for m in client.models().get("data", []):
-            print(m["id"])
+        ids = [m["id"] for m in client.models().get("data", [])]
+        # Compatibility aliases (claude-*, gpt-*) carry no slash; the catalog ids are vendor/model.
+        show = ids if "--all" in rest else [i for i in ids if "/" in i]
+        for i in show:
+            print(i)
         return 0
     if cmd == "chat":
-        model, text = "gpt-4o", []
+        model, text = "imbutus/deepseek-v4.1-flash-slow-1214-abliterated", []
         i = 0
         while i < len(rest):
             if rest[i] == "--model":

@@ -21,7 +21,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/v1/models":
             if self.headers.get("authorization") != "Bearer sk-test":
                 return self._send(401, {"error": "unauthorized"})
-            return self._send(200, {"data": [{"id": "gpt-4o"}, {"id": "claude-sonnet-4-6"}]})
+            return self._send(200, {"data": [{"id": "imbutus/glm-5.3-flash-abliterated"}, {"id": "imbutus/kimi-k3.1-pro-abliterated"}]})
         self._send(404, {})
 
     def do_POST(self):
@@ -44,7 +44,7 @@ class ClientTest(unittest.TestCase):
 
     def test_models(self):
         ids = [m["id"] for m in Imbutus(api_key="sk-test", base_url=self.base).models()["data"]]
-        self.assertEqual(ids, ["gpt-4o", "claude-sonnet-4-6"])
+        self.assertEqual(ids, ["imbutus/glm-5.3-flash-abliterated", "imbutus/kimi-k3.1-pro-abliterated"])
 
     def test_chat(self):
         out = Imbutus(api_key="sk-test", base_url=self.base).chat("hi")

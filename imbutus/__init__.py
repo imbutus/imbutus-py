@@ -56,7 +56,7 @@ class Imbutus:
     def models(self):
         return self._request("GET", "/v1/models")
 
-    def chat(self, messages, model="gpt-4o", **kwargs):
+    def chat(self, messages, model="imbutus/deepseek-v4.1-flash-slow-1214-abliterated", **kwargs):
         if not self.api_key:
             raise RuntimeError("no API key: set IMBUTUS_API_KEY or run `imbutus login <key>`")
         if isinstance(messages, str):
