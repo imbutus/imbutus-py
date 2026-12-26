@@ -13,7 +13,7 @@ imbutus chat "hello" --model gpt-4o
 from imbutus import Imbutus
 
 client = Imbutus()               # IMBUTUS_API_KEY or saved key
-models = client.models()         # GET /v1/models
+models = client.models()         # GET /v1/models (needs the key)
 out = client.chat("hello")       # POST /v1/chat/completions
 ```
 

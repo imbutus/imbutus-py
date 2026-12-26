@@ -54,7 +54,7 @@ class Imbutus:
             return text
 
     def models(self):
-        return self._request("GET", "/v1/models", auth=False)
+        return self._request("GET", "/v1/models")
 
     def chat(self, messages, model="gpt-4o", **kwargs):
         if not self.api_key:

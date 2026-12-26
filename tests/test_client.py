@@ -19,6 +19,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/v1/models":
+            if self.headers.get("authorization") != "Bearer sk-test":
+                return self._send(401, {"error": "unauthorized"})
             return self._send(200, {"data": [{"id": "gpt-4o"}, {"id": "claude-sonnet-4-6"}]})
         self._send(404, {})
 
@@ -41,7 +43,7 @@ class ClientTest(unittest.TestCase):
         cls.srv.shutdown()
 
     def test_models(self):
-        ids = [m["id"] for m in Imbutus(api_key="", base_url=self.base).models()["data"]]
+        ids = [m["id"] for m in Imbutus(api_key="sk-test", base_url=self.base).models()["data"]]
         self.assertEqual(ids, ["gpt-4o", "claude-sonnet-4-6"])
 
     def test_chat(self):
