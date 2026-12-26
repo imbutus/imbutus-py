@@ -5,7 +5,7 @@ import urllib.error
 import urllib.request
 
 __all__ = ["Imbutus", "save_key", "config_path"]
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 
 def config_path():

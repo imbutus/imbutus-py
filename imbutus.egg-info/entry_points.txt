@@ -1,0 +1,2 @@
+[console_scripts]
+imbutus = imbutus.cli:main

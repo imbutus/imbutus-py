@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "imbutus"
-version = "0.1.0"
+version = "0.1.1"
 description = "Client for the imbutus API: uncensored LLMs and agentic security runs on one balance"
 readme = "README.md"
 requires-python = ">=3.9"
